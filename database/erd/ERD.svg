@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="790" viewBox="0 0 900 790" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="one" markerWidth="14" markerHeight="14" refX="1" refY="7" orient="auto">
+      <path d="M4,2 L4,12" stroke="#B45309" stroke-width="1.5" fill="none"/>
+    </marker>
+    <marker id="many" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto">
+      <path d="M14,8 L4,1 M14,8 L4,15 M4,1 L4,15" stroke="#B45309" stroke-width="1.5" fill="none"/>
+    </marker>
+  </defs>
+  <rect width="900" height="790" fill="#FFFBF5"/>
+  <text x="40" y="34" font-size="18" font-weight="700" fill="#422006" font-family="Georgia, serif">ERD — Database sweet_cake</text>
+  <text x="40" y="52" font-size="11" fill="#7C5E4A">SweetCake · Uji Level RPL 2026/2027 · MySQL 8</text>
+  <text x="40" y="67" font-size="10.5" fill="#9C8471">Semua relasi bersifat satu-ke-banyak (1 : N) — ujung garis bertanda silang menunjuk sisi "banyak".</text>
+
+  <line x1="280" y1="100" x2="330" y2="100" stroke="#B45309" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <line x1="570" y1="100" x2="620" y2="100" stroke="#B45309" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <line x1="570" y1="450" x2="620" y2="450" stroke="#B45309" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <line x1="740" y1="400" x2="740" y2="254" stroke="#B45309" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+  <g>
+    <rect x="40" y="74" width="240" height="180" rx="8" fill="#FFFFFF" stroke="#E6D6C0" stroke-width="1.2"/>
+    <path d="M40,82 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v26 h-240 z" fill="#FEF3C7"/>
+    <line x1="40" y1="108" x2="280" y2="108" stroke="#E6D6C0"/>
+    <text x="52" y="96" font-size="12.5" font-weight="700" fill="#92400E">users</text>
+    <rect x="50" y="111.5" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="62" y="123.0" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="82" y="123.5" font-size="10.5" font-weight="600" fill="#422006">id</text>
+    <text x="268" y="123.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <text x="82" y="146.5" font-size="10.5" font-weight="400" fill="#422006">name</text>
+    <text x="268" y="146.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(100)</text>
+    <rect x="50" y="157.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="62" y="169.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">UK</text>
+    <text x="82" y="169.5" font-size="10.5" font-weight="600" fill="#422006">email</text>
+    <text x="268" y="169.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(150)</text>
+    <text x="82" y="192.5" font-size="10.5" font-weight="400" fill="#422006">password</text>
+    <text x="268" y="192.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(255)</text>
+    <text x="82" y="215.5" font-size="10.5" font-weight="400" fill="#422006">role</text>
+    <text x="268" y="215.5" font-size="9" fill="#9C8471" text-anchor="end">ENUM(admin,user)</text>
+    <text x="82" y="238.5" font-size="10.5" font-weight="400" fill="#422006">created_at</text>
+    <text x="268" y="238.5" font-size="9" fill="#9C8471" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g>
+    <rect x="330" y="74" width="240" height="180" rx="8" fill="#FFFFFF" stroke="#E6D6C0" stroke-width="1.2"/>
+    <path d="M330,82 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v26 h-240 z" fill="#FEF3C7"/>
+    <line x1="330" y1="108" x2="570" y2="108" stroke="#E6D6C0"/>
+    <text x="342" y="96" font-size="12.5" font-weight="700" fill="#92400E">orders</text>
+    <rect x="340" y="111.5" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="352" y="123.0" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="372" y="123.5" font-size="10.5" font-weight="600" fill="#422006">id</text>
+    <text x="558" y="123.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <rect x="340" y="134.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="352" y="146.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+    <text x="372" y="146.5" font-size="10.5" font-weight="600" fill="#422006">user_id</text>
+    <text x="558" y="146.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <text x="372" y="169.5" font-size="10.5" font-weight="400" fill="#422006">total_price</text>
+    <text x="558" y="169.5" font-size="9" fill="#9C8471" text-anchor="end">DECIMAL(12,2)</text>
+    <text x="372" y="192.5" font-size="10.5" font-weight="400" fill="#422006">status</text>
+    <text x="558" y="192.5" font-size="9" fill="#9C8471" text-anchor="end">ENUM(...)</text>
+    <text x="372" y="215.5" font-size="10.5" font-weight="400" fill="#422006">notes</text>
+    <text x="558" y="215.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(255)</text>
+    <text x="372" y="238.5" font-size="10.5" font-weight="400" fill="#422006">created_at</text>
+    <text x="558" y="238.5" font-size="9" fill="#9C8471" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g>
+    <rect x="620" y="74" width="240" height="180" rx="8" fill="#FFFFFF" stroke="#E6D6C0" stroke-width="1.2"/>
+    <path d="M620,82 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v26 h-240 z" fill="#FEF3C7"/>
+    <line x1="620" y1="108" x2="860" y2="108" stroke="#E6D6C0"/>
+    <text x="632" y="96" font-size="12.5" font-weight="700" fill="#92400E">order_details</text>
+    <rect x="630" y="111.5" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="642" y="123.0" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="662" y="123.5" font-size="10.5" font-weight="600" fill="#422006">id</text>
+    <text x="848" y="123.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <rect x="630" y="134.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="642" y="146.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+    <text x="662" y="146.5" font-size="10.5" font-weight="600" fill="#422006">order_id</text>
+    <text x="848" y="146.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <rect x="630" y="157.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="642" y="169.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+    <text x="662" y="169.5" font-size="10.5" font-weight="600" fill="#422006">product_id</text>
+    <text x="848" y="169.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <text x="662" y="192.5" font-size="10.5" font-weight="400" fill="#422006">quantity</text>
+    <text x="848" y="192.5" font-size="9" fill="#9C8471" text-anchor="end">INT</text>
+    <text x="662" y="215.5" font-size="10.5" font-weight="400" fill="#422006">price</text>
+    <text x="848" y="215.5" font-size="9" fill="#9C8471" text-anchor="end">DECIMAL(12,2)</text>
+    <text x="662" y="238.5" font-size="10.5" font-weight="400" fill="#422006">subtotal</text>
+    <text x="848" y="238.5" font-size="9" fill="#9C8471" text-anchor="end">DECIMAL(12,2)</text>
+  </g>
+  <g>
+    <rect x="330" y="400" width="240" height="134" rx="8" fill="#FFFFFF" stroke="#E6D6C0" stroke-width="1.2"/>
+    <path d="M330,408 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v26 h-240 z" fill="#FEF3C7"/>
+    <line x1="330" y1="434" x2="570" y2="434" stroke="#E6D6C0"/>
+    <text x="342" y="422" font-size="12.5" font-weight="700" fill="#92400E">categories</text>
+    <rect x="340" y="437.5" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="352" y="449.0" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="372" y="449.5" font-size="10.5" font-weight="600" fill="#422006">id</text>
+    <text x="558" y="449.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <rect x="340" y="460.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="352" y="472.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">UK</text>
+    <text x="372" y="472.5" font-size="10.5" font-weight="600" fill="#422006">name</text>
+    <text x="558" y="472.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(100)</text>
+    <text x="372" y="495.5" font-size="10.5" font-weight="400" fill="#422006">description</text>
+    <text x="558" y="495.5" font-size="9" fill="#9C8471" text-anchor="end">TEXT</text>
+    <text x="372" y="518.5" font-size="10.5" font-weight="400" fill="#422006">created_at</text>
+    <text x="558" y="518.5" font-size="9" fill="#9C8471" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g>
+    <rect x="620" y="400" width="240" height="249" rx="8" fill="#FFFFFF" stroke="#E6D6C0" stroke-width="1.2"/>
+    <path d="M620,408 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v26 h-240 z" fill="#FEF3C7"/>
+    <line x1="620" y1="434" x2="860" y2="434" stroke="#E6D6C0"/>
+    <text x="632" y="422" font-size="12.5" font-weight="700" fill="#92400E">products</text>
+    <rect x="630" y="437.5" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="642" y="449.0" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="662" y="449.5" font-size="10.5" font-weight="600" fill="#422006">id</text>
+    <text x="848" y="449.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <rect x="630" y="460.5" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="642" y="472.0" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+    <text x="662" y="472.5" font-size="10.5" font-weight="600" fill="#422006">category_id</text>
+    <text x="848" y="472.5" font-size="9" fill="#9C8471" text-anchor="end">INT UNSIGNED</text>
+    <text x="662" y="495.5" font-size="10.5" font-weight="400" fill="#422006">name</text>
+    <text x="848" y="495.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(150)</text>
+    <text x="662" y="518.5" font-size="10.5" font-weight="400" fill="#422006">description</text>
+    <text x="848" y="518.5" font-size="9" fill="#9C8471" text-anchor="end">TEXT</text>
+    <text x="662" y="541.5" font-size="10.5" font-weight="400" fill="#422006">price</text>
+    <text x="848" y="541.5" font-size="9" fill="#9C8471" text-anchor="end">DECIMAL(12,2)</text>
+    <text x="662" y="564.5" font-size="10.5" font-weight="400" fill="#422006">stock</text>
+    <text x="848" y="564.5" font-size="9" fill="#9C8471" text-anchor="end">INT</text>
+    <text x="662" y="587.5" font-size="10.5" font-weight="400" fill="#422006">image_url</text>
+    <text x="848" y="587.5" font-size="9" fill="#9C8471" text-anchor="end">VARCHAR(255)</text>
+    <text x="662" y="610.5" font-size="10.5" font-weight="400" fill="#422006">created_at</text>
+    <text x="848" y="610.5" font-size="9" fill="#9C8471" text-anchor="end">TIMESTAMP</text>
+    <text x="662" y="633.5" font-size="10.5" font-weight="400" fill="#422006">updated_at</text>
+    <text x="848" y="633.5" font-size="9" fill="#9C8471" text-anchor="end">TIMESTAMP</text>
+  </g>
+  <g>
+    <rect x="40" y="706" width="560" height="58" rx="8" fill="#FFFFFF" stroke="#E6D6C0"/>
+    <rect x="56" y="717" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="68" y="729" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">PK</text>
+    <text x="88" y="729" font-size="10.5" fill="#422006">Primary Key</text>
+    <rect x="190" y="717" width="24" height="16" rx="4" fill="#DBEAFE" stroke="#BFDBFE"/>
+    <text x="202" y="729" font-size="8.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">FK</text>
+    <text x="222" y="729" font-size="10.5" fill="#422006">Foreign Key</text>
+    <rect x="324" y="717" width="24" height="16" rx="4" fill="#FEF3C7" stroke="#D6BC8A"/>
+    <text x="336" y="729" font-size="8.5" font-weight="700" fill="#92400E" text-anchor="middle">UK</text>
+    <text x="356" y="729" font-size="10.5" fill="#422006">Unique Key</text>
+    <line x1="60" y1="748" x2="120" y2="748" stroke="#B45309" stroke-width="1.6" marker-start="url(#one)" marker-end="url(#many)"/>
+    <text x="134" y="752" font-size="10.5" fill="#422006">Relasi 1 : N — satu baris induk memiliki banyak baris anak</text>
+  </g>
+</svg>

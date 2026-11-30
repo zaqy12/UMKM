@@ -1,0 +1,44 @@
+{
+  "name": "SweetCake REST API",
+  "version": "1.0.0",
+  "baseUrl": "http://localhost:5000/api",
+  "auth": {
+    "type": "Bearer JWT",
+    "header": "Authorization: Bearer <token>",
+    "expiresIn": "7d"
+  },
+  "responseFormat": {
+    "success": { "success": true, "message": "string", "data": "object|array|null", "meta": "object (opsional)" },
+    "error": { "success": false, "message": "string", "errors": "[{field, message}] (opsional)" }
+  },
+  "endpoints": [
+    { "method": "GET", "path": "/health", "auth": false, "role": "public", "description": "Cek backend hidup" },
+    { "method": "GET", "path": "/health/db", "auth": false, "role": "public", "description": "Cek koneksi MySQL" },
+
+    { "method": "POST", "path": "/auth/register", "auth": false, "role": "public", "body": { "name": "string", "email": "email", "password": "min 8" } },
+    { "method": "POST", "path": "/auth/login", "auth": false, "role": "public", "body": { "email": "email", "password": "string" } },
+    { "method": "GET", "path": "/auth/profile", "auth": true, "role": "admin|user" },
+
+    { "method": "GET", "path": "/categories", "auth": false, "role": "public" },
+    { "method": "GET", "path": "/categories/:id", "auth": false, "role": "public" },
+    { "method": "POST", "path": "/categories", "auth": true, "role": "admin", "body": { "name": "string", "description": "string?" } },
+    { "method": "PUT", "path": "/categories/:id", "auth": true, "role": "admin", "body": { "name": "string", "description": "string?" } },
+    { "method": "DELETE", "path": "/categories/:id", "auth": true, "role": "admin" },
+
+    { "method": "GET", "path": "/products", "auth": false, "role": "public", "query": { "search": "string?", "category_id": "int?", "sort_by": "name|price|stock|created_at", "order": "asc|desc", "page": "int", "limit": "int (max 100)" } },
+    { "method": "GET", "path": "/products/:id", "auth": false, "role": "public" },
+    { "method": "POST", "path": "/products", "auth": true, "role": "admin", "contentType": "multipart/form-data", "body": { "category_id": "int", "name": "string", "description": "string?", "price": "number >= 0", "stock": "int >= 0", "image": "file jpg/png/webp <= 2MB" } },
+    { "method": "PUT", "path": "/products/:id", "auth": true, "role": "admin", "contentType": "multipart/form-data", "body": { "category_id": "int", "name": "string", "description": "string?", "price": "number", "stock": "int", "image": "file (opsional)" } },
+    { "method": "DELETE", "path": "/products/:id/image", "auth": true, "role": "admin" },
+    { "method": "DELETE", "path": "/products/:id", "auth": true, "role": "admin" },
+
+    { "method": "GET", "path": "/orders", "auth": true, "role": "admin (semua) | user (milik sendiri)", "query": { "status": "pending|paid|processing|shipped|completed|cancelled", "search": "string (admin)", "page": "int", "limit": "int" } },
+    { "method": "GET", "path": "/orders/:id", "auth": true, "role": "pemilik atau admin" },
+    { "method": "POST", "path": "/orders", "auth": true, "role": "user|admin", "body": { "items": "[{ product_id: int, quantity: int }]", "notes": "string?" } },
+    { "method": "PUT", "path": "/orders/:id/status", "auth": true, "role": "admin", "body": { "status": "pending|paid|processing|shipped|completed|cancelled" } },
+    { "method": "DELETE", "path": "/orders/:id", "auth": true, "role": "admin (semua) | user (pending miliknya)" },
+
+    { "method": "GET", "path": "/dashboard/admin", "auth": true, "role": "admin" },
+    { "method": "GET", "path": "/dashboard/user", "auth": true, "role": "admin|user" }
+  ]
+}

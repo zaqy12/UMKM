@@ -1,0 +1,18 @@
+# Dependensi
+node_modules/
+
+# Kredensial — jangan pernah masuk git
+.env
+.env.local
+.env.*.local
+
+# Log
+*.log
+npm-debug.log*
+
+# Gambar hasil upload pengguna tetap diabaikan, foto contoh tetap disertakan
+# (sama seperti aturan di .gitignore root, agar data awal SQL langsung tampil).
+uploads/*
+!uploads/*.jpg
+!uploads/*.webp
+!uploads/.gitkeep
