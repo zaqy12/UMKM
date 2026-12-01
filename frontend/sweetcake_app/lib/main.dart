@@ -14,6 +14,7 @@ import 'screens/category_screen.dart';
 import 'screens/order_detail_screen.dart';
 import 'screens/product_detail_screen.dart';
 import 'screens/product_form_screen.dart';
+import 'screens/register_screen.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/category_service.dart';
@@ -79,6 +80,12 @@ class SweetCakeApp extends StatelessWidget {
       home: const ShellScreen(),
       onGenerateRoute: (settings) {
         switch (settings.name) {
+          // Dibuka dari tombol "Daftar sekarang" di halaman login.
+          case '/register':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const RegisterScreen(),
+            );
           case '/product-detail':
             return MaterialPageRoute(
               settings: settings,

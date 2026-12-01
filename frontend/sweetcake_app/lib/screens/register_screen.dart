@@ -46,6 +46,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           );
       if (!mounted) return;
       AppSnack.success(context, 'Akun berhasil dibuat. Selamat berbelanja!');
+      // Sesi sudah masuk lewat AuthProvider; tutup halaman daftar agar
+      // ShellScreen menampilkan beranda pelanggan.
+      Navigator.of(context).pop();
     } on ApiException catch (err) {
       if (!mounted) return;
       AppSnack.error(context, err.message);
